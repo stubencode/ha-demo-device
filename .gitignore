@@ -1,0 +1,53 @@
+# Private Dateien: nie auf GitHub
+CLAUDE.md
+CLAUDE.local.md
+.claude/
+HA-INVENTAR.md
+
+# Passwörter, Tokens und Schlüssel
+.env
+.env.*
+!.env.example
+secrets.yaml
+*.pem
+*.key
+*.token
+
+# Aufzeichnungen mit echten Gerätedaten
+fixtures_real/
+*.real.json
+
+# Home-Assistant-Testdaten
+ha-test-config/
+.storage/
+*.db
+*.db-shm
+*.db-wal
+*.log
+*.log.*
+*.tar
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Tests und Werkzeuge
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# Editor und Betriebssystem
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*:Zone.Identifier
