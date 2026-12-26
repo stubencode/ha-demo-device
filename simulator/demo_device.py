@@ -75,7 +75,7 @@ async def set_fan(request: web.Request) -> web.Response:
     """Handle POST /api/fan."""
     try:
         data = await request.json()
-    except (json.JSONDecodeError, UnicodeDecodeError):
+    except json.JSONDecodeError, UnicodeDecodeError:
         data = None
     if not isinstance(data, dict) or not isinstance(data.get("on"), bool):
         return web.json_response({"error": "expected_on_true_or_false"}, status=400)
