@@ -1,0 +1,49 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to the demo device",
+        "description": "Enter the connection details of your demo device.",
+        "data": {
+          "host": "Host",
+          "port": "Port",
+          "access_token": "Access code"
+        },
+        "data_description": {
+          "host": "The hostname or IP address of the device, for example 127.0.0.1.",
+          "port": "The network port of the device. The default is 8765.",
+          "access_token": "The access code the device was started with."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Enter a new access code",
+        "description": "The device no longer accepts the saved access code.",
+        "data": {
+          "access_token": "Access code"
+        },
+        "data_description": {
+          "access_token": "The access code the device was started with."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not connect to the device. Check that it is running and that host and port are correct.",
+      "invalid_auth": "The access code is not correct.",
+      "invalid_host": "Enter only a hostname or IP address, without http:// and without a port.",
+      "unknown": "Unexpected error"
+    },
+    "abort": {
+      "already_configured": "This device is already set up.",
+      "reauth_successful": "The new access code was saved.",
+      "wrong_device": "A different device answered at this address."
+    }
+  },
+  "exceptions": {
+    "cannot_connect": {
+      "message": "Could not connect to the device."
+    },
+    "invalid_auth": {
+      "message": "The device rejected the access code."
+    }
+  }
+}

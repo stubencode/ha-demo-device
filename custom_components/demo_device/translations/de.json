@@ -1,0 +1,49 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mit dem Demo-Gerät verbinden",
+        "description": "Gib die Verbindungsdaten deines Demo-Geräts ein.",
+        "data": {
+          "host": "Host",
+          "port": "Port",
+          "access_token": "Zugangscode"
+        },
+        "data_description": {
+          "host": "Der Hostname oder die IP-Adresse des Geräts, zum Beispiel 127.0.0.1.",
+          "port": "Der Netzwerk-Port des Geräts. Standard ist 8765.",
+          "access_token": "Der Zugangscode, mit dem das Gerät gestartet wurde."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Neuen Zugangscode eingeben",
+        "description": "Das Gerät akzeptiert den gespeicherten Zugangscode nicht mehr.",
+        "data": {
+          "access_token": "Zugangscode"
+        },
+        "data_description": {
+          "access_token": "Der Zugangscode, mit dem das Gerät gestartet wurde."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Keine Verbindung zum Gerät. Prüfe, ob es läuft und ob Host und Port stimmen.",
+      "invalid_auth": "Der Zugangscode ist nicht korrekt.",
+      "invalid_host": "Gib nur einen Hostnamen oder eine IP-Adresse ein, ohne http:// und ohne Port.",
+      "unknown": "Unerwarteter Fehler"
+    },
+    "abort": {
+      "already_configured": "Dieses Gerät ist bereits eingerichtet.",
+      "reauth_successful": "Der neue Zugangscode wurde gespeichert.",
+      "wrong_device": "Unter dieser Adresse hat ein anderes Gerät geantwortet."
+    }
+  },
+  "exceptions": {
+    "cannot_connect": {
+      "message": "Keine Verbindung zum Gerät."
+    },
+    "invalid_auth": {
+      "message": "Das Gerät hat den Zugangscode abgelehnt."
+    }
+  }
+}
