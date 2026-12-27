@@ -10,19 +10,19 @@ Name: „Demo Device“, Domain: `demo_device` (am 26.12.2026 weder in HA Core n
 
 ### Simuliertes Gerät
 
-- [ ] Kleines Python-Programm mit lokaler HTTP-API
-- [ ] Liefert Temperatur und Luftfeuchtigkeit (erfundene, leicht schwankende Werte)
-- [ ] Lüfter ein- und ausschalten
-- [ ] Verlangt einen Zugangscode (nur erfundene Beispielwerte)
-- [ ] Standardmässig nur vom eigenen PC erreichbar
+- [x] Kleines Python-Programm mit lokaler HTTP-API
+- [x] Liefert Temperatur und Luftfeuchtigkeit (erfundene, leicht schwankende Werte)
+- [x] Lüfter ein- und ausschalten
+- [x] Verlangt einen Zugangscode (nur erfundene Beispielwerte)
+- [x] Standardmässig nur vom eigenen PC erreichbar
 
 ### Integration
 
-- [ ] Einrichtung über die Oberfläche: Host, Port, Zugangscode
-- [ ] Verständliche Fehler: nicht erreichbar, falscher Code, schon eingerichtet
-- [ ] Neuen Zugangscode eingeben, wenn der alte nicht mehr gilt (Reauth)
+- [x] Einrichtung über die Oberfläche: Host, Port, Zugangscode
+- [x] Verständliche Fehler: nicht erreichbar, falscher Code, schon eingerichtet
+- [x] Neuen Zugangscode eingeben, wenn der alte nicht mehr gilt (Reauth)
 - [ ] Entitäten: Temperatur (`sensor`), Luftfeuchtigkeit (`sensor`), Lüfter (`fan`, nur ein/aus)
-- [ ] Abfrage alle 30 Sekunden
+- [x] Abfrage alle 30 Sekunden
 - [ ] Texte auf Englisch und Deutsch
 - [ ] Diagnose-Daten ohne Zugangscode
 - [ ] Tests, Ziel: Bronze-Regeln der Integration Quality Scale
