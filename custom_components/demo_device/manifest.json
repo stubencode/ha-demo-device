@@ -1,6 +1,7 @@
 {
   "domain": "demo_device",
   "name": "Demo Device",
+  "categories": ["climate"],
   "codeowners": ["@stubencode"],
   "config_flow": true,
   "documentation": "https://github.com/stubencode/ha-demo-device",
