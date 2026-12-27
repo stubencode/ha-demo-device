@@ -25,21 +25,6 @@ TEMPERATURE = "sensor.demo_device_temperature"
 HUMIDITY = "sensor.demo_device_humidity"
 
 
-@pytest.fixture
-async def loaded_entry(
-    hass: HomeAssistant,
-    aioclient_mock: AiohttpClientMocker,
-    status: dict[str, Any],
-    entry: MockConfigEntry,
-) -> MockConfigEntry:
-    """Start the integration with a working device."""
-    aioclient_mock.get(STATUS_URL, json=status)
-    entry.add_to_hass(hass)
-    assert await hass.config_entries.async_setup(entry.entry_id)
-    await hass.async_block_till_done()
-    return entry
-
-
 async def _next_update(hass: HomeAssistant, freezer: FrozenDateTimeFactory) -> None:
     """Jump to the next regular update."""
     freezer.tick(UPDATE_INTERVAL.total_seconds() + 1)
@@ -64,13 +49,14 @@ async def test_values(hass: HomeAssistant) -> None:
 
 
 async def test_registries(hass: HomeAssistant, loaded_entry: MockConfigEntry) -> None:
-    """Both sensors have a stable ID and belong to one device."""
+    """All entities have a stable ID and belong to one device."""
     entities = er.async_entries_for_config_entry(
         er.async_get(hass), loaded_entry.entry_id
     )
     assert {entity.unique_id for entity in entities} == {
         "demo-0001_temperature",
         "demo-0001_humidity",
+        "demo-0001_fan",
     }
     devices = dr.async_entries_for_config_entry(
         dr.async_get(hass), loaded_entry.entry_id

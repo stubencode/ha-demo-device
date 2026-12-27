@@ -21,10 +21,10 @@ Name: „Demo Device“, Domain: `demo_device` (am 26.12.2026 weder in HA Core n
 - [x] Einrichtung über die Oberfläche: Host, Port, Zugangscode
 - [x] Verständliche Fehler: nicht erreichbar, falscher Code, schon eingerichtet
 - [x] Neuen Zugangscode eingeben, wenn der alte nicht mehr gilt (Reauth)
-- [ ] Entitäten: Temperatur (`sensor`), Luftfeuchtigkeit (`sensor`), Lüfter (`fan`, nur ein/aus)
+- [x] Entitäten: Temperatur (`sensor`), Luftfeuchtigkeit (`sensor`), Lüfter (`fan`, nur ein/aus)
 - [x] Abfrage alle 30 Sekunden
-- [ ] Texte auf Englisch und Deutsch
-- [ ] Diagnose-Daten ohne Zugangscode
+- [x] Texte auf Englisch und Deutsch
+- [x] Diagnose-Daten ohne Zugangscode
 - [ ] Tests, Ziel: Bronze-Regeln der Integration Quality Scale
 
 ## Einstellung oder fest?

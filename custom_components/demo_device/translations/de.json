@@ -38,6 +38,13 @@
       "wrong_device": "Unter dieser Adresse hat ein anderes Gerät geantwortet."
     }
   },
+  "entity": {
+    "fan": {
+      "fan": {
+        "name": "Lüfter"
+      }
+    }
+  },
   "exceptions": {
     "cannot_connect": {
       "message": "Keine Verbindung zum Gerät."
