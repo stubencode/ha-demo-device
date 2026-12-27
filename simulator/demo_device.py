@@ -15,6 +15,7 @@ from __future__ import annotations
 import argparse
 import hmac
 import json
+import logging
 import math
 import os
 import time
@@ -106,6 +107,8 @@ def main() -> None:
     if not access_code:
         parser.error("DEMO_DEVICE_ACCESS_CODE must not be empty")
 
+    # Show every request in the terminal. The access code is not logged.
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
     web.run_app(create_app(access_code), host=args.host, port=args.port)
 
 

@@ -38,6 +38,13 @@
       "wrong_device": "A different device answered at this address."
     }
   },
+  "entity": {
+    "fan": {
+      "fan": {
+        "name": "Fan"
+      }
+    }
+  },
   "exceptions": {
     "cannot_connect": {
       "message": "Could not connect to the device."

@@ -71,6 +71,8 @@ async def test_client_and_device_fit_together(device: TestClient) -> None:
     status = await client.async_get_status()
     assert status.device_id == "demo-0001"
     assert status.fan_on is False
+    assert (await client.async_set_fan(True)).fan_on is True
+    assert (await client.async_get_status()).fan_on is True
 
     client = DemoDeviceClient(device.session, host, port, "wrong")
     with pytest.raises(DemoDeviceAuthError):

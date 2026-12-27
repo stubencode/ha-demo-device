@@ -67,9 +67,21 @@ class DemoDeviceClient:
 
     async def async_get_status(self) -> DemoDeviceStatus:
         """Read all values from the device."""
+        return await self._async_request("GET", "status")
+
+    async def async_set_fan(self, on: bool) -> DemoDeviceStatus:
+        """Turn the fan on or off and return the new values."""
+        return await self._async_request("POST", "fan", {"on": on})
+
+    async def _async_request(
+        self, method: str, endpoint: str, body: dict[str, Any] | None = None
+    ) -> DemoDeviceStatus:
+        """Send a request. The device always answers with its status."""
         try:
-            async with self._session.get(
-                self._base_url / "api" / "status",
+            async with self._session.request(
+                method,
+                self._base_url / "api" / endpoint,
+                json=body,
                 headers=self._headers,
                 timeout=REQUEST_TIMEOUT,
                 allow_redirects=False,
