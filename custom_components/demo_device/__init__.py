@@ -2,41 +2,32 @@
 
 from __future__ import annotations
 
-from homeassistant.config_entries import ConfigEntry
-from homeassistant.const import CONF_ACCESS_TOKEN, CONF_HOST, CONF_PORT
+from homeassistant.const import CONF_ACCESS_TOKEN, CONF_HOST, CONF_PORT, Platform
 from homeassistant.core import HomeAssistant
-from homeassistant.exceptions import ConfigEntryAuthFailed, ConfigEntryNotReady
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
-from .api import DemoDeviceAuthError, DemoDeviceClient, DemoDeviceConnectionError
-from .const import DOMAIN
+from .api import DemoDeviceClient
+from .coordinator import DemoDeviceConfigEntry, DemoDeviceCoordinator
 
-type DemoDeviceConfigEntry = ConfigEntry[DemoDeviceClient]
+PLATFORMS = [Platform.SENSOR]
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: DemoDeviceConfigEntry) -> bool:
-    """Connect to the device when Home Assistant starts."""
+    """Connect to the device and create its entities."""
     client = DemoDeviceClient(
         async_get_clientsession(hass),
         entry.data[CONF_HOST],
         entry.data[CONF_PORT],
         entry.data[CONF_ACCESS_TOKEN],
     )
-    try:
-        await client.async_get_status()
-    except DemoDeviceAuthError as err:
-        raise ConfigEntryAuthFailed(
-            translation_domain=DOMAIN, translation_key="invalid_auth"
-        ) from err
-    except DemoDeviceConnectionError as err:
-        raise ConfigEntryNotReady(
-            translation_domain=DOMAIN, translation_key="cannot_connect"
-        ) from err
+    coordinator = DemoDeviceCoordinator(hass, entry, client)
+    await coordinator.async_config_entry_first_refresh()
 
-    entry.runtime_data = client
+    entry.runtime_data = coordinator
+    await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     return True
 
 
 async def async_unload_entry(hass: HomeAssistant, entry: DemoDeviceConfigEntry) -> bool:
-    """Unload the integration."""
-    return True
+    """Remove the entities and stop the updates."""
+    return await hass.config_entries.async_unload_platforms(entry, PLATFORMS)
