@@ -25,7 +25,8 @@ Name: „Demo Device“, Domain: `demo_device` (am 26.12.2026 weder in HA Core n
 - [x] Abfrage alle 30 Sekunden
 - [x] Texte auf Englisch und Deutsch
 - [x] Diagnose-Daten ohne Zugangscode
-- [ ] Tests, Ziel: Bronze-Regeln der Integration Quality Scale
+- [x] Tests, Ziel: Bronze-Regeln der Integration Quality Scale
+- [x] Installation über den Marketplace in einer Test-Instanz geprüft (28.12.2026)
 
 ## Einstellung oder fest?
 
@@ -44,8 +45,14 @@ Version 1 braucht damit keinen Options Flow.
 - Host und Port nachträglich ändern (Reconfigure)
 - Gerät automatisch im Netzwerk finden
 - Python-Bibliothek auf PyPI auslagern
+- `pip-audit` in die automatischen Prüfungen aufnehmen (sucht bekannte Sicherheitslücken in Paketen)
+- Update von einer Version auf die nächste über den Marketplace testen
+
+## Geklärte Fragen
+
+- Icon: liegt im Integrationsordner unter `brand/`.
+- Veröffentlichung: Der Marketplace ist seit Home Assistant 2026.11 eingebaut. Das Repository lässt sich dort per Link hinzufügen.
 
 ## Offene Fragen
 
-- Icon und Logo: aktuelle Regeln in Phase 7 prüfen
-- Veröffentlichung: Was gilt neu für HACS bzw. den Marketplace in Home Assistant?
+- Welche Idee kommt in Version 0.2.0?
